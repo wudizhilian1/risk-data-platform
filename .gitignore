@@ -1,0 +1,9 @@
+*.csv
+*.parquet
+*.log
+.env
+data/
+*.pkl
+.idea/
+venv/
+__pycache__/
