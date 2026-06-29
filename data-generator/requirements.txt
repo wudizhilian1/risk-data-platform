@@ -1,0 +1,4 @@
+faker==19.6.1
+pandas==2.2.3
+numpy==2.5.0
+kafka-python==2.0.2
