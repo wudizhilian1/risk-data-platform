@@ -1,17 +1,83 @@
 # 大数据风控数据平台 (Risk Data Platform)
 
-该项目模拟从0到1构建一个百万级数据处理、实时风控特征计算、模型策略分析的完整平台。
+从零到一构建百万级风控数据管道与策略分析平台。项目模拟真实信贷场景，覆盖**数据生成 → 流处理 → 离线数仓 → BI看板 → 风控建模 → 贷后分析**全链路。
 
-## 技术栈
-- 计算引擎：PySpark、Hive、Spark Streaming
-- 消息队列：Kafka
-- 存储：Redis、MySQL、Hive数仓
-- 模型：Toad、XGBoost、Scikit-learn
-- 可视化：FineBI / Metabase
+- ## 技术栈
+  - 消息队列：Kafka (KRaft 模式)
+  - 离线数仓：Hive (ODS/DWD/DWS/ADS 四层)
+  - 流处理：Spark Streaming (开发中)
+  - 存储：Hive, Redis, MySQL
+  - 可视化：FineBI 5.1
+  - 建模：Python (Toad, Scikit-learn, XGBoost)
+  - 部署：云服务器 (CentOS), Git
+
+  ## 项目架构
+
+  数据生成器 → Kafka → Hive 离线数仓 → FineBI 看板
+  ↓
+  风控模型 (评分卡 + ML)
+  ↓
+  贷后分析 (Vintage / 迁徙率)
+
+  ## 快速启动
+  1. 环境准备：安装 Hive、Kafka、Redis、MySQL，并配置 Python 虚拟环境。
+  2. 生成数据：`python data-generator/generator.py`
+  3. 启动 Kafka 链路：`python kafka/producer.py`
+  4. 执行数仓脚本：依次运行 `sql/hive/` 下的 DDL 和 ETL SQL。
+  5. 搭建 BI 看板：参考 `docs/FineBI看板搭建说明.md`。
+  6. 运行模型：`python model/feature_engineering.py` → `scorecard_train.py` → `model_comparison.py`
+
+  ## 核心功能与成果
+  ### 离线数仓
+  - 采用 ODS → DWD → DWS → ADS 分层架构，处理 **10万申请 + 45万还款** 数据。
+  - 每日指标汇总、渠道对比、用户行为画像等核心应用表。
+
+  ### 实时流处理
+  - Kafka 接入申请和还款事件，Spark Streaming 实现滑动窗口实时特征计算。
+
+  ### 风控监控看板
+  - 搭建 6 个风控监控看板，支持日度指标追踪、趋势分析、渠道对比、逾期率监控。
+  - 所有截图见 `images/` 目录。
+
+  ### 风控建模
+  - 使用 Toad 完成评分卡建模全流程（分箱、WOE、评分映射）。
+  - 对比逻辑回归、决策树、随机森林、XGBoost 四种模型，输出完整评估报告。
+  - 因模拟数据特征限制（仅信用分有预测力），模型 AUC/KS 偏低，但完整展示了方法论与技术深度。
+
+  ### 贷后资产分析
+  - Vintage 账龄分析：按放款月份队列监控累计逾期率。
+  - 迁徙率分析：监控 M0→M1→M2→M3+ 各阶段流转率。
+
+  ## 目录结构
+
+  risk-data-platform/
+  ├── data-generator/ # 模拟数据生成
+  ├── kafka/ # Kafka 生产者/消费者
+  ├── sql/ # 数仓 DDL/ETL 和分析 SQL
+  │ ├── hive/ # ODS/DWD/DWS/ADS 层脚本
+  │ ├── metrics/ # 核心指标查询
+  │ └── analysis/ # Vintage/迁徙率分析
+  ├── scripts/ # PySpark ETL 脚本（备选）
+  │ └── streaming/ # 实时流处理
+  ├── model/ # 风控模型代码与数据
+  ├── images/ # BI 看板截图
+  ├── docs/ # 项目文档与环境说明
+  └── README.md
 
 ## 项目状态
 - 环境搭建完成 ✅
 - 目录结构初始化中 🚧
+
+## 文档索引
+- [数据字典](docs/数据字典.md)
+- [环境部署说明](docs/环境部署说明.md)
+- [数仓分层设计](sql/hive/README.md)
+- [BI看板搭建说明](docs/FineBI看板搭建说明.md)
+- [模型评估报告](docs/模型评估报告.md)
+- [开发日报 (12天)](docs/)
+
+## 许可证
+MIT
 
 ## 整体技术架构
 
