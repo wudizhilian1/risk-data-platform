@@ -7,3 +7,6 @@ data/
 .idea/
 venv/
 __pycache__/
+.class
+**/target/
+*/target/
