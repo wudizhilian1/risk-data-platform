@@ -1,0 +1,122 @@
+[
+  {
+    "apply_id": 100002,
+    "features": {
+      "age": 25,
+      "education": "大专",
+      "income_level": "L5(40k+)",
+      "credit_score": 453,
+      "apply_amount": 406597.5,
+      "occupation": "蓝领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100031,
+    "features": {
+      "age": 51,
+      "education": "大专",
+      "income_level": "L3(10-20k)",
+      "credit_score": 620,
+      "apply_amount": 979992.0,
+      "occupation": "蓝领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100047,
+    "features": {
+      "age": 47,
+      "education": "大专",
+      "income_level": "L5(40k+)",
+      "credit_score": 479,
+      "apply_amount": 1193580.0,
+      "occupation": "蓝领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100049,
+    "features": {
+      "age": 36,
+      "education": "大专",
+      "income_level": "L3(10-20k)",
+      "credit_score": 694,
+      "apply_amount": 288873.0,
+      "occupation": "白领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100096,
+    "features": {
+      "age": 67,
+      "education": "大专",
+      "income_level": "L2(5-10k)",
+      "credit_score": 314,
+      "apply_amount": 252000.0,
+      "occupation": "蓝领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100112,
+    "features": {
+      "age": 27,
+      "education": "本科",
+      "income_level": "L5(40k+)",
+      "credit_score": 552,
+      "apply_amount": 953460.0,
+      "occupation": "蓝领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100130,
+    "features": {
+      "age": 28,
+      "education": "本科",
+      "income_level": "L4(20k+)",
+      "credit_score": 464,
+      "apply_amount": 723996.0,
+      "occupation": "白领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100160,
+    "features": {
+      "age": 45,
+      "education": "本科",
+      "income_level": "L5(40k+)",
+      "credit_score": 669,
+      "apply_amount": 675000.0,
+      "occupation": "白领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100181,
+    "features": {
+      "age": 48,
+      "education": "大专",
+      "income_level": "L4(20k+)",
+      "credit_score": 406,
+      "apply_amount": 245619.0,
+      "occupation": "自由职业"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  },
+  {
+    "apply_id": 100192,
+    "features": {
+      "age": 21,
+      "education": "大专",
+      "income_level": "L3(10-20k)",
+      "credit_score": 350,
+      "apply_amount": 225000.0,
+      "occupation": "白领"
+    },
+    "explanation": "尊敬的客户，因综合评分不足，您的本次申请暂未通过。请您保持良好的信用记录，欢迎后续再次尝试。"
+  }
+]
