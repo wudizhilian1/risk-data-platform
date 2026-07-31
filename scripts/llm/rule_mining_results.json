@@ -1,0 +1,86 @@
+{
+  "llm_generated_rules": [
+    {
+      "rule_id": "R1",
+      "description": "信用分低于500分，且年龄小于25岁",
+      "condition": "credit_score < 500 AND age < 25",
+      "expected_recall": "约 15%",
+      "business_logic": "信用分极低（低于500）表明历史还款记录严重不良，叠加年轻（<25岁）收入不稳定、财务积累薄弱，双重风险信号叠加，违约概率极高。"
+    },
+    {
+      "rule_id": "R2",
+      "description": "学历为高中及以下，且收入等级为L1或L2",
+      "condition": "education_level IN ('high_school', 'below') AND income_level IN ('L1', 'L2')",
+      "expected_recall": "约 25%",
+      "business_logic": "低学历通常对应较低的职业竞争力和收入上限，收入等级L1/L2为最低两档，还款能力严重不足，此类人群违约风险显著高于平均水平。"
+    },
+    {
+      "rule_id": "R3",
+      "description": "职业为蓝领或自由职业，且婚姻状态为未婚",
+      "condition": "occupation IN ('blue_collar', 'freelance') AND marital_status = 'unmarried'",
+      "expected_recall": "约 20%",
+      "business_logic": "蓝领和自由职业收入波动大、缺乏稳定雇佣保障，未婚人群无家庭共同还款支持，且财务责任感相对较弱，组合后违约风险显著上升。"
+    },
+    {
+      "rule_id": "R4",
+      "description": "申请金额大于120,000，且信用分低于600",
+      "condition": "loan_amount > 120000 AND credit_score < 600",
+      "expected_recall": "约 18%",
+      "business_logic": "高额借款（>12万）超出此类人群通常的还款能力，信用分低于600已属风险区间，高杠杆叠加低信用，违约概率大幅提升。"
+    },
+    {
+      "rule_id": "R5",
+      "description": "年龄小于30岁，且收入等级为L1，且学历为大专及以下",
+      "condition": "age < 30 AND income_level = 'L1' AND education_level IN ('high_school', 'below', 'associate')",
+      "expected_recall": "约 12%",
+      "business_logic": "年轻（<30岁）处于职业起步期，收入等级L1为最低档，大专及以下学历限制职业发展空间，三重弱势因素叠加，还款能力极弱，风险极高。"
+    }
+  ],
+  "validation_results": [
+    {
+      "rule_id": "R4",
+      "description": "申请金额大于120,000，且信用分低于600",
+      "hit_count": 123163,
+      "precision": 0.1217,
+      "recall": 0.6036,
+      "f1": 0.2025,
+      "business_logic": "高额借款（>12万）超出此类人群通常的还款能力，信用分低于600已属风险区间，高杠杆叠加低信用，违约概率大幅提升。"
+    },
+    {
+      "rule_id": "R3",
+      "description": "职业为蓝领或自由职业，且婚姻状态为未婚",
+      "hit_count": 307511,
+      "precision": 0.0807,
+      "recall": 1.0,
+      "f1": 0.1494,
+      "business_logic": "蓝领和自由职业收入波动大、缺乏稳定雇佣保障，未婚人群无家庭共同还款支持，且财务责任感相对较弱，组合后违约风险显著上升。"
+    },
+    {
+      "rule_id": "R5",
+      "description": "年龄小于30岁，且收入等级为L1，且学历为大专及以下",
+      "hit_count": 307511,
+      "precision": 0.0807,
+      "recall": 1.0,
+      "f1": 0.1494,
+      "business_logic": "年轻（<30岁）处于职业起步期，收入等级L1为最低档，大专及以下学历限制职业发展空间，三重弱势因素叠加，还款能力极弱，风险极高。"
+    },
+    {
+      "rule_id": "R1",
+      "description": "信用分低于500分，且年龄小于25岁",
+      "hit_count": 4265,
+      "precision": 0.1824,
+      "recall": 0.0313,
+      "f1": 0.0535,
+      "business_logic": "信用分极低（低于500）表明历史还款记录严重不良，叠加年轻（<25岁）收入不稳定、财务积累薄弱，双重风险信号叠加，违约概率极高。"
+    },
+    {
+      "rule_id": "R2",
+      "description": "学历为高中及以下，且收入等级为L1或L2",
+      "hit_count": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "business_logic": "低学历通常对应较低的职业竞争力和收入上限，收入等级L1/L2为最低两档，还款能力严重不足，此类人群违约风险显著高于平均水平。"
+    }
+  ]
+}

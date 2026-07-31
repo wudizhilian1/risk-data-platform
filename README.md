@@ -9,9 +9,9 @@
 - **V2.0**：替换为 Kaggle Home Credit 真实数据集，新增实时反欺诈 + Spark Streaming
 - **V3.0**：引入 Apache Hudi 湖仓一体、LLM 智能数据治理、OLAP 引擎技术选型
 
-## 🏗️ 技术架构 (V3.0)
+## 🏗️ 技术架构 (V4.0)
 
-![技术架构](images/architecture-v3.png)
+![技术架构](images/architecture-v4.png)
 数据源 Kafka → 实时处理 Flink/Spark → 湖仓一体 Hudi + Hive → OLAP加速 StarRocks → FineBI 看板
 ↓
 风控模型 (评分卡 + XGBoost) → LLM 智能治理
@@ -30,6 +30,8 @@
 | 可视化 | FineBI 5.1 | 风控监控仪表盘 |
 | 建模 | Python (Toad, Scikit-learn, XGBoost) | 评分卡 + ML对比 |
 | LLM | **DeepSeek API** | ETL代码生成 + 数据质量扫描 |
+| OLAP引擎 | **Apache Doris** | 实时加速层，Hive 查询 100-240x 性能提升 |
+| LLM | **DeepSeek API** | ETL 生成、质量扫描、数据探查、数据挖掘、Agent |
 
 ## 🚀 快速启动
 
@@ -112,6 +114,37 @@ risk-data-platform/
 | [LLM 智能数据治理](docs/llm_data_governance.md) | ETL 生成器 + 质量扫描器的设计与验证 |
 | [OLAP 引擎技术选型](docs/olap_engine_comparison.md) | ClickHouse vs Doris vs StarRocks 对比报告 |
 | [开发日报 (31天)](docs/) | Day 1 ~ Day 31 完整开发记录 |
-
-## 📝 License
-MIT
+---
+### Apache Doris 实战（V4.0 新增）
+- **环境搭建**：手动部署 Apache Doris 2.0.3（FE + BE），不依赖 Docker
+- **数据导入**：通过 Stream Load 将 Hive ADS 层 1500+ 行风控指标数据实时同步至 Doris
+- **性能对比**：Doris 查询延迟为 Hive 的 **1/100 ~ 1/240**（简单聚合 132x，复杂查询 243x）
+- **FineBI 加速**：将风控看板切换至 Doris 数据源，看板刷新从 10-20 秒降至 **1 秒以内**
+- 完整文档见 `docs/doris-setup.md` / `doris-data-import.md` / `doris-vs-hive-benchmark.md` / `finebi-doris-integration.md`
+| [Doris 环境搭建](docs/doris-setup.md) | 手动部署 Apache Doris FE + BE |
+| [Doris 数据导入](docs/doris-data-import.md) | Stream Load 从 Hive 同步 ADS 数据 |
+| [Doris vs Hive 性能对比](docs/doris-vs-hive-benchmark.md) | 3 条风控 SQL，100-240x 提升 |
+| [FineBI 对接 Doris](docs/finebi-doris-integration.md) | 看板数据源切换，刷新秒级响应 |
+---
+### LLM 深度数据探查（V4.0 新增）
+- **自动报告生成**：输入风控指标摘要，LLM 自动生成结构化分析报告（概览/趋势/渠道/异常/建议）
+- **归因分析**：当指标异常时，LLM 自动从策略、渠道、数据、客群四维度分析根因
+- **异常检测**：对比传统 3-sigma 方法，LLM 识别出全部 8 个异常点（3-sigma 仅 2 个）
+- 完整文档见 `docs/llm_data_exploration.md`
+| [LLM 深度数据探查](docs/llm_data_exploration.md) | 自动报告生成、归因分析、异常检测 |
+---
+### LLM 数据挖掘（V4.0 新增）
+- **自动特征工程**：LLM 建议 5 个新组合特征，其中 `age_marital_credit_ratio` 的 IV=0.34，超过最强人工特征
+- **规则挖掘**：自动生成 5 条风控规则，R4 规则（金额>12万且信用分<600）召回率 60%，F1=0.20
+- **策略建议**：基于当前风控指标给出 5 条渠道差异化策略建议，全部质量评分 ≥ 4/5
+- 完整文档见 `docs/llm_data_mining.md`
+| [LLM 数据挖掘](docs/llm_data_mining.md) | 自动特征工程、规则挖掘、策略建议 |
+---
+### LLM 数据分析师 Agent（V4.0 新增）
+- **Agent 框架**：实现“自然语言提问 → SQL 生成 → Doris 查询 → 分析结论”全链路
+- **多轮对话**：支持上下文记忆，理解“那逾期率呢？”等指代词追问
+- **能力评估**：5 个风控场景 100% 成功，平均响应 3.62 秒，分析质量 87%
+- **智能交互**：自动推荐图表类型（折线图/饼图/柱状图），主动提示可追问方向
+- 完整文档见 `docs/llm_agent.md`、`docs/llm_agent_evaluation.md`
+| [LLM 数据分析师 Agent](docs/llm_agent.md) | Agent 架构、能力、评估报告 |
+| [Agent 能力评估报告](docs/llm_agent_evaluation.md) | 5 场景测试详情与分析 |
