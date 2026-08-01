@@ -7,10 +7,21 @@ SET hive.exec.dynamic.partition=true;
 SET hive.exec.dynamic.partition.mode=nonstrict;
 SET hive.exec.max.dynamic.partitions=10000;
 SET hive.exec.max.dynamic.partitions.pernode=5000;
-SET mapreduce.job.reduces=10;
+SET mapreduce.job.reduces=1;
 set mapred.child.java.opts=-Xmx4096m;
 set mapreduce.map.memory.mb=4096;
 set mapreduce.reduce.memory.mb=4096;
+SET mapreduce.map.java.opts=-Xmx4096m;
+SET mapreduce.reduce.java.opts=-Xmx4096m;
+SET hive.exec.mode.local.auto.inputbytes.max=1342177280;   -- 1.25GB
+SET hive.exec.mode.local.auto.input.files.max=1000;
+
+
+set hive.auto.convert.join=false;
+set hive.auto.convert.join.noconditionaltask=false;
+set hive.mapjoin.bucket.cache.size=0;
+set hive.mapred.local.mem=8192;
+set hive.exec.mode.local.auto=true;
 -- ==================== 1. 风控日报 ====================
 INSERT OVERWRITE TABLE ads_risk_daily
 SELECT

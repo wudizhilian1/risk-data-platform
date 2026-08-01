@@ -8,7 +8,7 @@ SET hive.exec.dynamic.partition=true;
 SET hive.exec.dynamic.partition.mode=nonstrict;
 SET hive.exec.max.dynamic.partitions=10000;
 SET hive.exec.max.dynamic.partitions.pernode=5000;
-SET mapreduce.job.reduces=10;
+SET mapreduce.job.reduces=1;
 
 -- ==================== 1. 用户画像清洗 ====================
 INSERT OVERWRITE TABLE dwd_user_profile

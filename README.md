@@ -148,3 +148,14 @@ risk-data-platform/
 - 完整文档见 `docs/llm_agent.md`、`docs/llm_agent_evaluation.md`
 | [LLM 数据分析师 Agent](docs/llm_agent.md) | Agent 架构、能力、评估报告 |
 | [Agent 能力评估报告](docs/llm_agent_evaluation.md) | 5 场景测试详情与分析 |
+---
+### 工作流调度（DolphinScheduler）
+- 部署 DolphinScheduler 3.2.0 Standalone 模式，MySQL 作为元数据库
+- 设计 Hive 离线数仓每日调度链：**ODS 加载 → DWD 清洗 → DWS/ADS 指标计算**
+- 配置任务依赖、失败重试、定时触发
+- 截图：`images/dolphinscheduler_hive_workflow.png`
+- ![DolphinScheduler 完整工作流截图](images/dolphinscheduler_hive_workflow.png)
+- ![DolphinScheduler 完整工作流截图](images/dolphinscheduler_hive_workflow2.png)
+- ![DolphinScheduler 完整工作流截图](images/dolphinscheduler_hive_workflow3.png)
+- ![DolphinScheduler 完整工作流截图](images/dolphinscheduler_hive_workflow4.png)
+

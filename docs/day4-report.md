@@ -41,7 +41,7 @@
   SET hive.exec.dynamic.partition.mode=nonstrict;
   SET hive.exec.max.dynamic.partitions=10000;
   SET hive.exec.max.dynamic.partitions.pernode=5000;
-  SET mapreduce.job.reduces=10;
+  SET mapreduce.job.reduces=1;
   ```
 - **执行结果**：脚本成功运行，三张表数据全部加载完毕，无报错。
 

@@ -2,7 +2,7 @@ SET hive.exec.dynamic.partition=true;
 SET hive.exec.dynamic.partition.mode=nonstrict;
 SET hive.exec.max.dynamic.partitions=10000;      -- 总分区数上限
 SET hive.exec.max.dynamic.partitions.pernode=5000; -- 每个节点最大分区数
-SET mapreduce.job.reduces=10;   -- 增大 Reduce 数量（根据数据量调整）
+SET mapreduce.job.reduces=1;   -- 增大 Reduce 数量（根据数据量调整）
 USE risk_db;
 
 -- 用户表（无分区）
